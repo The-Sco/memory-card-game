@@ -1,20 +1,16 @@
 import { useState, useEffect } from "react";
 import CardsGrid from "./cards-grid";
 import Header from "./header";
-import { randomUrlKeys, shuffle } from "../functions";
+import { randomUrlKeys, shuffle } from "./functions";
 import "../styles/app.css";
 
 export default function App() {
   const [cardsData, setCardsData] = useState([]);
   const [clickedCards, setClickedCards] = useState([]);
-  const [numberOfCards, setNumberOfCards] = useState(3);
+  const [numberOfCards, setNumberOfCards] = useState(12);
   const score = clickedCards.length;
 
   function changeNumberOfCards(n) {
-    if (n === numberOfCards) {
-      setCardsData(shuffle(cardsData));
-      return;
-    }
     setNumberOfCards(n);
   }
 
@@ -38,13 +34,14 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      console.log("request");
+      setCardsData([]);
       const string = randomUrlKeys(numberOfCards);
       const response = await fetch(
         `https://rickandmortyapi.com/api/character/${string}`,
       );
       const result = await response.json();
       setCardsData(result);
+      setClickedCards([]);
     })();
   }, [numberOfCards]);
 
@@ -53,9 +50,10 @@ export default function App() {
       <Header
         score={score}
         restart={endGame}
+        numberOfCards={numberOfCards}
         changeNumberOfCards={changeNumberOfCards}
       ></Header>
-      {cardsData.length > 0 && (
+      {cardsData.length > 0 ? (
         <CardsGrid
           data={cardsData}
           isClicked={isClicked}
@@ -63,6 +61,10 @@ export default function App() {
           endGame={endGame}
           checkIfWon={checkIfWon}
         ></CardsGrid>
+      ) : (
+        <div className="main__loader-wrapper">
+          <span className="main__loader"></span>
+        </div>
       )}
     </>
   );

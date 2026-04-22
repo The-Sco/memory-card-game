@@ -8,7 +8,7 @@ export default function CardsGrid({
   checkIfWon,
 }) {
   return (
-    <div className="main__cards-grid">
+    <main className="main cards-grid">
       {data.map((d) => (
         <Card
           image={d.image}
@@ -29,9 +29,8 @@ export default function CardsGrid({
               return;
             }
           }}
-          isClicked={isClicked(d.created)}
         ></Card>
       ))}
-    </div>
+    </main>
   );
 }
