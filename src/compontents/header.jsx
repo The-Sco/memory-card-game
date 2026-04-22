@@ -1,0 +1,29 @@
+import HeaderButtons from "./header-buttons";
+import HeaderInfo from "./header-info";
+import { useState } from "react";
+
+export default function Header({ score, restart, changeNumberOfCards }) {
+  const [bestScore, setBestScore] = useState(0);
+
+  if (score > bestScore) {
+    setBestScore(score);
+  }
+
+  return (
+    <header className="header">
+      <HeaderInfo></HeaderInfo>
+
+      <HeaderButtons
+        restart={restart}
+        changeNumberOfCards={changeNumberOfCards}
+      ></HeaderButtons>
+
+      <div className="header__score-wrapper">
+        <p className="header__score header__current-score">Score: {score}</p>
+        <p className="header__score header__best-score">
+          Best score: {bestScore}
+        </p>
+      </div>
+    </header>
+  );
+}
