@@ -15,6 +15,7 @@ export default function HeaderButtons({ changeNumberOfCards, restart }) {
         const isActive = b === activeButton ? "active" : "";
         return (
           <button
+            key={b}
             className={`header__button ${isActive}`}
             disabled={isDisabled}
             onClick={() => {
