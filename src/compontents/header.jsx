@@ -2,12 +2,7 @@ import HeaderButtons from "./header-buttons";
 import HeaderInfo from "./header-info";
 import { useState } from "react";
 
-export default function Header({
-  score,
-  restart,
-  changeNumberOfCards,
-  numberOfCards,
-}) {
+export default function Header({ score, restart, changeNumberOfCards }) {
   const [bestScore, setBestScore] = useState(0);
 
   if (score > bestScore) {
@@ -22,7 +17,6 @@ export default function Header({
           <HeaderButtons
             restart={restart}
             changeNumberOfCards={changeNumberOfCards}
-            numberOfCards={numberOfCards}
           ></HeaderButtons>
         </div>
         <HeaderInfo></HeaderInfo>

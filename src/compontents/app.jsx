@@ -50,7 +50,6 @@ export default function App() {
       <Header
         score={score}
         restart={endGame}
-        numberOfCards={numberOfCards}
         changeNumberOfCards={changeNumberOfCards}
       ></Header>
       {cardsData.length > 0 ? (
