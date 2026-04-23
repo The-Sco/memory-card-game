@@ -348,10 +348,13 @@ button:disabled {
   p {
     font-size: var(--step--2);
   }
+  .main__card {
+    --padding-card: 0.3rem;
+  }
 }
 
 @media (max-width: 380px) {
-  .main {
-    grid-template-columns: repeat(2, 1fr);
+  h1 {
+    font-size: var(--step-2);
   }
 }
